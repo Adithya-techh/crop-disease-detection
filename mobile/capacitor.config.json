@@ -1,0 +1,21 @@
+{
+  "appId": "com.diseasedetector.app",
+  "appName": "Disease Detector",
+  "webDir": "www",
+  "server": {
+    "url": "https://crop-whisperer-care-compass.lovable.app/",
+    "cleartext": false,
+    "allowNavigation": [
+      "crop-whisperer-care-compass.lovable.app",
+      "*.lovable.app",
+      "*.supabase.co"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  },
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

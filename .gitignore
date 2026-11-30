@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+desktop/src-tauri/target
+mobile/node_modules
+mobile/android
+mobile/ios
+.DS_Store

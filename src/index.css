@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+  --font-display: "Outfit", "Noto Sans Devanagari", "Noto Sans Telugu", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-google: var(--google);
+  --color-google-foreground: var(--google-foreground);
+  --color-google-border: var(--google-border);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(99% 0.004 145);
+  --foreground: oklch(22% 0.03 155);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(22% 0.03 155);
+  --primary: oklch(55% 0.15 150);
+  --primary-foreground: oklch(99% 0.01 145);
+  --secondary: oklch(96% 0.015 145);
+  --secondary-foreground: oklch(22% 0.03 155);
+  --muted: oklch(96% 0.015 145);
+  --muted-foreground: oklch(50% 0.03 155);
+  --accent: oklch(94% 0.03 145);
+  --accent-foreground: oklch(22% 0.03 155);
+  --destructive: oklch(58% 0.21 27);
+  --destructive-foreground: oklch(99% 0.01 145);
+  --warning: oklch(75% 0.16 70);
+  --border: oklch(92% 0.012 145);
+  --input: oklch(90% 0.015 145);
+  --google: oklch(100% 0 0);
+  --google-foreground: oklch(24% 0 0);
+  --google-border: oklch(55% 0.003 150);
+  --shadow-soft: 0 20px 40px -20px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@keyframes scan-sweep {
+  0% {
+    top: 6%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 6%;
+  }
+}
+
+.scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #22c55e, #86efac, #22c55e, transparent);
+  box-shadow: 0 0 18px 4px rgba(34, 197, 94, 0.55);
+  animation: scan-sweep 2s ease-in-out infinite;
+}
