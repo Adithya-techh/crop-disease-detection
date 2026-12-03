@@ -1,14 +1,13 @@
 # Disease Detector — AI Crop Disease Detection
 
-Full web application and cross-platform downloadable app (PWA, Windows `.exe`, Android, iOS `.mobileconfig`, Linux `.sh`, plus Tauri desktop & Capacitor mobile wrappers).
+Clean, installable web application (PWA) for crop disease detection in **English**, **हिन्दी (Hindi)**, and **తెలుగు (Telugu)**.
 
 ## Features
 
-- **Exact Multi-Language UI**: Instant switching between **English**, **हिन्दी (Hindi)**, and **తెలుగు (Telugu)** across all pages.
-- **Authentication**: **Continue with Google**, Email & Password sign-in / account creation, and **Logout**.
-- **Leaf Photo Scanning & Detection**: Capture with device camera or upload leaf photos; displays crop name, disease/healthy status, scientific name, confidence bar, cause, symptoms, suitable pesticide, dosage, organic remedies, prevention tips, and **Read Aloud** voice synthesis in English, Hindi, or Telugu.
-- **Scan History**: Expandable per-user scan history with image thumbnails and saved diagnosis cards.
-- **Download App on Any Device**: Built-in **Download** modal and PWA support (`manifest.webmanifest`, `sw.js`, Windows `.exe`, iOS `.mobileconfig`, Linux `.sh`).
+- **Multi-Language UI**: Switch seamlessly between English, हिन्दी, and తెలుగు across all pages.
+- **Account & History**: Instant Google-style demo sign-in or email/password account, per-user scan history, and logout.
+- **Leaf Photo Scanning & Detection**: Capture with device camera or upload leaf photos; displays crop name, diagnosis, scientific name, confidence bar, cause, symptoms, suitable pesticide, dosage, organic remedies, prevention tips, and **Read aloud** voice output.
+- **Installable Web App (PWA)**: Built-in **Download app** modal supporting Chrome/Edge/Android 1-click install and Safari *Add to Home Screen* — no unsigned binary downloads required.
 
 ## Run Locally
 
@@ -21,9 +20,4 @@ npm run dev
 
 ```bash
 npm run build
-npm run preview
 ```
-
-## Optional Live Gemini Vision AI
-
-Copy `.env.example` to `.env` and set `VITE_GEMINI_API_KEY` to enable live Gemini 2.5 Flash leaf diagnosis. Without an API key, the built-in offline leaf pathology analyzer runs automatically.

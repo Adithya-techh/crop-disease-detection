@@ -18,10 +18,6 @@ export function AuthPage({ lang }: AuthPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const [googleOpen, setGoogleOpen] = useState(false);
-  const [googleName, setGoogleName] = useState('Farmer Demo');
-  const [googleEmail, setGoogleEmail] = useState('farmer.demo@gmail.com');
-
   useEffect(() => {
     if (user) {
       navigate('/scan', { replace: true });
@@ -49,15 +45,13 @@ export function AuthPage({ lang }: AuthPageProps) {
     }
   };
 
-  const handleGoogleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleGoogleQuickSignIn = async () => {
     setBusy(true);
     try {
       await signInWithGoogle({
-        name: googleName,
-        email: googleEmail,
+        name: 'Farmer Account',
+        email: 'farmer.account@local.app',
       });
-      setGoogleOpen(false);
       navigate('/scan', { replace: true });
     } finally {
       setBusy(false);
@@ -71,8 +65,9 @@ export function AuthPage({ lang }: AuthPageProps) {
 
       <button
         type="button"
-        onClick={() => setGoogleOpen(true)}
-        className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-google-border/40 bg-google px-4 text-sm font-semibold text-google-foreground shadow-xs transition-colors hover:bg-secondary cursor-pointer"
+        disabled={busy}
+        onClick={handleGoogleQuickSignIn}
+        className="mt-8 flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-google-border/40 bg-google px-4 text-sm font-semibold text-google-foreground shadow-xs transition-colors hover:bg-secondary disabled:opacity-60 cursor-pointer"
       >
         <svg className="size-5" viewBox="0 0 24 24" aria-hidden="true">
           <path
@@ -158,72 +153,6 @@ export function AuthPage({ lang }: AuthPageProps) {
       >
         {mode === 'in' ? t.toSignUp : t.toSignIn}
       </button>
-
-      {googleOpen && (
-        <div
-          className="fixed inset-0 z-50 grid place-items-center bg-black/45 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="google-signin-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setGoogleOpen(false);
-          }}
-        >
-          <div className="w-full max-w-sm rounded-3xl border border-border bg-card p-6 shadow-soft">
-            <h2 id="google-signin-title" className="font-display text-xl font-bold">
-              {t.googleModalTitle}
-            </h2>
-            <p className="mt-1 text-xs text-muted-foreground">{t.googleModalSub}</p>
-
-            <form onSubmit={handleGoogleSubmit} className="mt-5 space-y-3.5">
-              <div>
-                <label htmlFor="g-name" className="mb-1 block text-xs font-semibold">
-                  {t.googleNameLabel}
-                </label>
-                <input
-                  id="g-name"
-                  type="text"
-                  required
-                  value={googleName}
-                  onChange={(e) => setGoogleName(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="g-email" className="mb-1 block text-xs font-semibold">
-                  {t.googleEmailLabel}
-                </label>
-                <input
-                  id="g-email"
-                  type="email"
-                  required
-                  value={googleEmail}
-                  onChange={(e) => setGoogleEmail(e.target.value)}
-                  className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-primary"
-                />
-              </div>
-
-              <div className="flex gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setGoogleOpen(false)}
-                  className="h-11 flex-1 rounded-xl border border-border bg-secondary text-xs font-semibold text-foreground hover:bg-accent cursor-pointer"
-                >
-                  {t.cancel}
-                </button>
-                <button
-                  type="submit"
-                  disabled={busy}
-                  className="h-11 flex-2 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground hover:opacity-95 cursor-pointer"
-                >
-                  {t.googleContinueBtn}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

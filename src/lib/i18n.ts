@@ -84,17 +84,14 @@ export interface Translations {
     installBrowserSub: string;
     installNow: string;
     installed: string;
-    windows: string;
-    windowsSub: string;
-    downloadExe: string;
+    manualHint: string;
     android: string;
     androidSub: string;
     ios: string;
     iosSub: string;
-    downloadProfile: string;
-    linux: string;
-    linuxSub: string;
-    downloadSh: string;
+    iosBadge: string;
+    desktop: string;
+    desktopSub: string;
     close: string;
   };
 }
@@ -180,22 +177,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     download: {
       title: 'Download Disease Detector',
-      subtitle: 'Install on any device directly from the web — phone, tablet, or computer.',
+      subtitle: 'Install cleanly on any device straight from your browser — zero third-party downloads.',
       installBrowser: 'Install Web App (Any Device)',
       installBrowserSub: 'Works on Android, iOS, Windows, macOS & Linux via Chrome, Edge, or Safari',
       installNow: 'Install App',
       installed: 'App Ready / Installed',
-      windows: 'Windows Desktop App',
-      windowsSub: 'Standalone Windows executable (.exe)',
-      downloadExe: 'Download .exe',
+      manualHint:
+        'To install: in Chrome/Edge/Brave click the Install icon in the address bar (or browser Menu → Install Disease Detector). On iPhone/iPad Safari tap Share → Add to Home Screen.',
       android: 'Android Phone',
       androidSub: '1-Tap Chrome App install with camera access',
       ios: 'iPhone & iPad (iOS)',
-      iosSub: 'Home Screen WebClip profile (.mobileconfig)',
-      downloadProfile: 'Get Profile',
-      linux: 'Linux Desktop',
-      linuxSub: 'Applications menu installer (.sh)',
-      downloadSh: 'Download .sh',
+      iosSub: 'In Safari tap Share → Add to Home Screen',
+      iosBadge: 'Safari Add',
+      desktop: 'Windows, macOS & Linux',
+      desktopSub: 'Install directly from Chrome, Edge, or Safari ("Add to Dock")',
       close: 'Close',
     },
   },
@@ -278,22 +273,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     download: {
       title: 'ऐप डाउनलोड करें',
-      subtitle: 'फोन, टैबलेट या कंप्यूटर पर वेब से सीधे इंस्टॉल करें।',
+      subtitle: 'किसी भी डिवाइस पर सीधे ब्राउज़र से सुरक्षित रूप से इंस्टॉल करें।',
       installBrowser: 'वेब ऐप इंस्टॉल करें (सभी डिवाइस)',
       installBrowserSub: 'Chrome, Edge या Safari से Android, iOS, Windows और Mac पर चलता है',
       installNow: 'ऐप इंस्टॉल करें',
       installed: 'इंस्टॉल के लिए तैयार',
-      windows: 'Windows डेस्कटॉप ऐप',
-      windowsSub: 'स्टैंडअलोन Windows ऐप (.exe)',
-      downloadExe: '.exe डाउनलोड करें',
+      manualHint:
+        'इंस्टॉल करने के लिए: Chrome/Edge/Brave में एड्रेस बार के Install आइकन (या मेनू → Install Disease Detector) पर क्लिक करें। iPhone/iPad Safari में Share → Add to Home Screen चुनें।',
       android: 'Android फोन',
       androidSub: 'कैमरा एक्सेस के साथ 1-टैप Chrome इंस्टॉल',
       ios: 'iPhone और iPad (iOS)',
-      iosSub: 'होम स्क्रीन प्रोफ़ाइल (.mobileconfig)',
-      downloadProfile: 'प्रोफ़ाइल पाएं',
-      linux: 'Linux डेस्कटॉप',
-      linuxSub: 'ऐप्स मेनू इंस्टॉलर (.sh)',
-      downloadSh: '.sh डाउनलोड करें',
+      iosSub: 'Safari में Share → Add to Home Screen टैप करें',
+      iosBadge: 'Safari से जोड़ें',
+      desktop: 'Windows, macOS और Linux',
+      desktopSub: 'Chrome, Edge या Safari ("Add to Dock") से सीधे इंस्टॉल करें',
       close: 'बंद करें',
     },
   },
@@ -377,22 +370,20 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     },
     download: {
       title: 'యాప్ డౌన్లోడ్ చేయండి',
-      subtitle: 'ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్‌లో వెబ్ నుండే నేరుగా ఇన్‌స్టాల్ చేయండి.',
+      subtitle: 'ఫోన్, టాబ్లెట్ లేదా కంప్యూటర్‌లో బ్రౌజర్ నుండే సురక్షితంగా ఇన్‌స్టాల్ చేయండి.',
       installBrowser: 'వెబ్ యాప్ ఇన్‌స్టాల్ (ఏ పరికరమైనా)',
       installBrowserSub: 'Chrome, Edge లేదా Safari ద్వారా Android, iOS, Windows & Mac లో పనిచేస్తుంది',
       installNow: 'యాప్ ఇన్‌స్టాల్',
       installed: 'ఇన్‌స్టాల్‌కు సిద్ధంగా ఉంది',
-      windows: 'Windows డెస్క్‌టాప్ యాప్',
-      windowsSub: 'స్టాండ్‌అలోన్ Windows ఫైల్ (.exe)',
-      downloadExe: '.exe డౌన్లోడ్',
+      manualHint:
+        'ఇన్‌స్టాల్ చేయడానికి: Chrome/Edge/Brave లో అడ్రస్ బార్‌లోని Install ఐకాన్ (లేదా మెనూ → Install Disease Detector) నొక్కండి. iPhone/iPad Safari లో Share → Add to Home Screen ఎంచుకోండి.',
       android: 'Android ఫోన్',
       androidSub: 'కెమెరా యాక్సెస్‌తో 1-ట్యాప్ Chrome ఇన్‌స్టాల్',
       ios: 'iPhone & iPad (iOS)',
-      iosSub: 'హోమ్ స్క్రీన్ ప్రొఫైల్ (.mobileconfig)',
-      downloadProfile: 'ప్రొఫైల్ పొందండి',
-      linux: 'Linux డెస్క్‌టాప్',
-      linuxSub: 'అప్లికేషన్ మెనూ ఇన్‌స్టాలర్ (.sh)',
-      downloadSh: '.sh డౌన్లోడ్',
+      iosSub: 'Safari లో Share → Add to Home Screen నొక్కండి',
+      iosBadge: 'Safari Add',
+      desktop: 'Windows, macOS & Linux',
+      desktopSub: 'Chrome, Edge లేదా Safari ("Add to Dock") నుండి నేరుగా ఇన్‌స్టాల్ చేయండి',
       close: 'మూసివేయండి',
     },
   },

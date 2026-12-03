@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Download, Globe, Laptop, Smartphone, X } from 'lucide-react';
+import { Check, Download, Globe, Laptop, Share, Smartphone, X } from 'lucide-react';
 import { TRANSLATIONS, type Language } from '../lib/i18n';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -17,6 +17,7 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
   const t = TRANSLATIONS[lang].download;
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
+  const [showHint, setShowHint] = useState(false);
 
   useEffect(() => {
     const onBeforeInstall = (e: Event) => {
@@ -36,7 +37,10 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setShowHint(false);
+      return;
+    }
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -56,9 +60,7 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
       }
       return;
     }
-    alert(
-      'To install in your browser:\n• Chrome / Edge: Click the Install icon in the address bar (or Menu → Install Disease Detector)\n• Safari (iOS): Tap Share → Add to Home Screen'
-    );
+    setShowHint(true);
   };
 
   return (
@@ -90,7 +92,7 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
         </div>
 
         <div className="mt-5 space-y-3">
-          {/* 1-Click PWA */}
+          {/* 1-Click Browser PWA Install */}
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-primary/30 bg-secondary/70 p-4">
             <div className="flex items-start gap-3">
               <Globe className="mt-0.5 size-5 shrink-0 text-primary" />
@@ -109,23 +111,11 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
             </button>
           </div>
 
-          {/* Windows EXE */}
-          <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
-            <div className="flex items-center gap-3">
-              <Laptop className="size-5 shrink-0 text-primary" />
-              <div>
-                <div className="text-sm font-semibold">{t.windows}</div>
-                <div className="text-xs text-muted-foreground">{t.windowsSub}</div>
-              </div>
+          {showHint && (
+            <div className="rounded-2xl border border-primary/25 bg-accent/60 p-3.5 text-xs leading-relaxed text-foreground">
+              {t.manualHint}
             </div>
-            <a
-              href="./downloads/DiseaseDetector-Windows-x64.exe"
-              download="DiseaseDetector-Windows-x64.exe"
-              className="shrink-0 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-accent"
-            >
-              {t.downloadExe}
-            </a>
-          </div>
+          )}
 
           {/* Android */}
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
@@ -148,37 +138,33 @@ export function DownloadModal({ open, onClose, lang }: DownloadModalProps) {
           {/* iOS */}
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
             <div className="flex items-center gap-3">
-              <Smartphone className="size-5 shrink-0 text-primary" />
+              <Share className="size-5 shrink-0 text-primary" />
               <div>
                 <div className="text-sm font-semibold">{t.ios}</div>
                 <div className="text-xs text-muted-foreground">{t.iosSub}</div>
               </div>
             </div>
-            <a
-              href="./downloads/DiseaseDetector.mobileconfig"
-              download="DiseaseDetector.mobileconfig"
-              className="shrink-0 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-accent"
-            >
-              {t.downloadProfile}
-            </a>
+            <span className="shrink-0 rounded-full bg-secondary px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              {t.iosBadge}
+            </span>
           </div>
 
-          {/* Linux */}
+          {/* Windows / macOS / Linux Desktop */}
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-card p-3.5">
             <div className="flex items-center gap-3">
               <Laptop className="size-5 shrink-0 text-primary" />
               <div>
-                <div className="text-sm font-semibold">{t.linux}</div>
-                <div className="text-xs text-muted-foreground">{t.linuxSub}</div>
+                <div className="text-sm font-semibold">{t.desktop}</div>
+                <div className="text-xs text-muted-foreground">{t.desktopSub}</div>
               </div>
             </div>
-            <a
-              href="./downloads/DiseaseDetector-Linux.sh"
-              download="DiseaseDetector-Linux.sh"
-              className="shrink-0 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-accent"
+            <button
+              type="button"
+              onClick={handlePwaInstall}
+              className="shrink-0 rounded-full bg-secondary px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-accent cursor-pointer"
             >
-              {t.downloadSh}
-            </a>
+              {t.installNow}
+            </button>
           </div>
         </div>
       </div>
